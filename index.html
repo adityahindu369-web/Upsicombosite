@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAMPIONS 26.0 Maths Special LIVE - Subjects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: linear-gradient(to bottom, #1a2a1a 0%, #0d1a0d 100%);
+            border-radius: 25px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid #2d4a2d;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-icon {
+            width: 90px;
+            height: 90px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+
+        .modal-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .modal-subtitle {
+            color: #8a8a8a;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .modal-updates {
+            color: #25D366;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .join-btn {
+            background: #25D366;
+            color: #000;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .join-btn:active {
+            transform: scale(0.98);
+        }
+
+        .join-btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .join-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: #000;
+        }
+
+        .already-joined {
+            color: #5a5a5a;
+            font-size: 15px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .already-joined:hover {
+            color: #7a7a7a;
+        }
+
+        .header {
+            background: transparent;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            display: none;
+        }
+
+        .header-title {
+            color: WHITE;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #000;
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            font-size: 16px;
+            background: #1E1E26;
+            color: white;
+            border: 2px solid #626EEF;
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(98, 110, 239, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #8a8a8a;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #626EEF;
+            font-size: 20px;
+        }
+
+        .subject-card {
+            background: #1E1E26;
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            font-size: 17px;
+            color: #FFFFFF;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(98, 110, 239, 0.2);
+            border-bottom: 2px solid #626EEF;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #626EEF 0%, #D4AF37 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:active {
+            transform: scale(0.98);
+        }
+
+        .subject-card:hover {
+            box-shadow: 0 6px 20px rgba(98, 110, 239, 0.4);
+            transform: translateY(-3px);
+            border-bottom-color: #D4AF37;
+        }
+
+        .no-results {
+            color: #8a8a8a;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 18px;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                padding: 35px 25px;
+            }
+
+            .modal-title {
+                font-size: 28px;
+            }
+
+            .whatsapp-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .whatsapp-icon svg {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .search-input {
+                padding: 14px 45px 14px 18px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="whatsapp-icon">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 0C7.164 0 0 7.163 0 16c0 2.816.736 5.464 2.014 7.762L.064 30.935l7.516-1.97A15.937 15.937 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333c-2.4 0-4.658-.636-6.616-1.746l-.473-.28-4.91 1.287 1.31-4.785-.308-.492A13.283 13.283 0 012.667 16c0-7.364 5.97-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333z"/>
+                    <path d="M12.136 9.52c-.285-.632-.586-.645-.858-.656-.222-.009-.476-.008-.73-.008-.255 0-.668.096-.1018.475-.366.38-1.397 1.365-1.397 3.328 0 1.964 1.429 3.862 1.628 4.127.198.265 2.8 4.272 6.782 5.992.947.409 1.688.654 2.265.837.951.302 1.816.26 2.5.157.762-.114 2.347-.96 2.678-1.887.331-.927.331-1.722.232-1.887-.1-.165-.365-.265-.762-.464-.397-.199-2.348-1.159-2.713-1.291-.365-.133-.631-.199-.897.199-.265.397-1.03 1.291-1.262 1.557-.232.265-.464.298-.861.1-.397-.2-1.678-.619-3.196-1.973-1.182-1.053-1.98-2.354-2.212-2.751-.232-.397-.025-.612.175-.81.179-.178.397-.464.596-.696.198-.232.265-.398.397-.663.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96z"/>
+                </svg>
+            </div>
+            <div class="modal-title">OFFICIAL CHANNEL</div>
+            <div class="modal-subtitle">Join kar lo more free apps ke liye.</div>
+            <div class="modal-updates">ALL NEW UPDATES</div>
+            <a href="https://whatsapp.com/channel/0029Vb7dU6OFi8xZakWrnz42" class="join-btn" target="_blank">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 0C7.164 0 0 7.163 0 16c0 2.816.736 5.464 2.014 7.762L.064 30.935l7.516-1.97A15.937 15.937 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333c-2.4 0-4.658-.636-6.616-1.746l-.473-.28-4.91 1.287 1.31-4.785-.308-.492A13.283 13.283 0 012.667 16c0-7.364 5.97-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333z"/>
+                    <path d="M12.136 9.52c-.285-.632-.586-.645-.858-.656-.222-.009-.476-.008-.73-.008-.255 0-.668.096-.1018.475-.366.38-1.397 1.365-1.397 3.328 0 1.964 1.429 3.862 1.628 4.127.198.265 2.8 4.272 6.782 5.992.947.409 1.688.654 2.265.837.951.302 1.816.26 2.5.157.762-.114 2.347-.96 2.678-1.887.331-.927.331-1.722.232-1.887-.1-.165-.365-.265-.762-.464-.397-.199-2.348-1.159-2.713-1.291-.365-.133-.631-.199-.897.199-.265.397-1.03 1.291-1.262 1.557-.232.265-.464.298-.861.1-.397-.2-1.678-.619-3.196-1.973-1.182-1.053-1.98-2.354-2.212-2.751-.232-.397-.025-.612.175-.81.179-.178.397-.464.596-.696.198-.232.265-.398.397-.663.133-.265.066-.497-.033-.696-.1-.199-.897-2.162-1.229-2.96z"/>
+                </svg>
+                JOIN NOW
+            </a>
+            <div class="already-joined" onclick="closeModal()">I have already joined</div>
+        </div>
+    </div>
+
+    <div class="header">
+        <button class="back-btn"></button>
+        <div class="header-title"></div>
+    </div>
+
+    <div class="content">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search subjects..." id="searchInput">
+            <div class="search-icon">🔍</div>
+        </div>
+        
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults">
+            No subjects found. Try different keywords.
+        </div>
+        
+        <!-- All Subjects Container -->
+        <div id="subjectsContainer">
+            <!-- STRATEGY & GUIDANCE -->
+            <a href="#" target="_blank" class="subject-card" data-name="strategy guidance">ꜱᴛʀᴀᴛᴇɢʏ & ɢᴜɪᴅᴀɴᴄᴇ 01</a>
+            
+            <!-- SIMPLIFICATION -->
+            <a href="#" target="_blank" class="subject-card" data-name="simplification">ꜱɪᴍᴘʟɪꜰɪᴄᴀᴛɪᴏɴ 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="simplification">ꜱɪᴍᴘʟɪꜰɪᴄᴀᴛɪᴏɴ 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="simplification">ꜱɪᴍᴘʟɪꜰɪᴄᴀᴛɪᴏɴ 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="simplification">ꜱɪᴍᴘʟɪꜰɪᴄᴀᴛɪᴏɴ 04</a>
+            
+            <!-- MENSURATION 2D -->
+            <a href="#" target="_blank" class="subject-card" data-name="mensuration 2d">ᴍᴇɴꜱᴜʀᴀᴛɪᴏɴ 2ᴅ. 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="mensuration 2d">ᴍᴇɴꜱᴜʀᴀᴛɪᴏɴ 2ᴅ. 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="mensuration 2d">ᴍᴇɴꜱᴜʀᴀᴛɪᴏɴ 2ᴅ. 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="mensuration 2d">ᴍᴇɴꜱᴜʀᴀᴛɪᴏɴ 2ᴅ. 04</a>
+            
+            <!-- STATISTICS -->
+            <a href="#" target="_blank" class="subject-card" data-name="statistics">ꜱᴛᴀᴛɪꜱᴛɪᴄꜱ (सांख्यिकी) 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statistics">ꜱᴛᴀᴛɪꜱᴛɪᴄꜱ (सांख्यिकी) 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statistics">ꜱᴛᴀᴛɪꜱᴛɪᴄꜱ (सांख्यिकी) 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statistics">ꜱᴛᴀᴛɪꜱᴛɪᴄꜱ (सांख्यिकी) 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statistics">ꜱᴛᴀᴛɪꜱᴛɪᴄꜱ (सांख्यिकी) 05</a>
+            
+            <!-- PROBABILITY -->
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 06</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 07</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 08</a>
+            <a href="#" target="_blank" class="subject-card" data-name="probability">ᴘʀᴏʙᴀʙɪʟɪᴛʏ 09</a>
+            
+            <!-- DATA INTERPRETATION (DI) -->
+            <a href="#" target="_blank" class="subject-card" data-name="data interpretation di">ᴅᴀᴛᴀ ɪɴᴛᴇʀᴘʀᴇᴛᴀᴛɪᴏɴ (ᴅ.ɪ)</a>
+            
+            <!-- TABULAR DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="tabular di">Tabular DI CLASS 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="tabular di">Tabular DI CLASS 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="tabular di">Tabular DI CLASS 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="tabular di">Tabular DI CLASS 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="tabular di">Tabular DI CLASS 05</a>
+            
+            <!-- BAR GRAPH DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="bar graph di">Bar Graph DI CLASS 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="bar graph di">Bar Graph DI CLASS 02</a>
+            
+            <!-- PI CHART DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="pi chart di">Pi Chart DI CLASS 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="pi chart di">Pi Chart DI CLASS 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="pi chart di">Pi Chart DI CLASS 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="pi chart di">Pi Chart DI CLASS 04</a>
+            
+            <!-- LINE GRAPH DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="line graph di">Line Graph DI</a>
+            
+            <!-- HISTOGRAM DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="histogram di">Histogram DI 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="histogram di">Histogram DI 02</a>
+            
+            <!-- MISSING DI -->
+            <a href="#" target="_blank" class="subject-card" data-name="missing di">Missing DI</a>
+            
+            <!-- TIME, SPEED & DISTANCE -->
+            <a href="#" target="_blank" class="subject-card" data-name="time speed distance">ᴛɪᴍᴇ , ꜱᴘᴇᴇᴅ & ᴅɪꜱᴛᴀɴᴄᴇ 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time speed distance">ᴛɪᴍᴇ , ꜱᴘᴇᴇᴅ & ᴅɪꜱᴛᴀɴᴄᴇ 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time speed distance">ᴛɪᴍᴇ , ꜱᴘᴇᴇᴅ & ᴅɪꜱᴛᴀɴᴄᴇ 03</a>
+            
+            <!-- PERCENTAGE -->
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 06</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 07</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 08</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 09</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 10</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 11</a>
+            <a href="#" target="_blank" class="subject-card" data-name="percentage">Pᴇʀᴄᴇɴᴛᴀɢᴇ (प्रतिशत) 12</a>
+            
+            <!-- PROFIT & LOSS -->
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 06</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 07</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 08</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 09</a>
+            <a href="#" target="_blank" class="subject-card" data-name="profit loss">ᴘʀᴏꜰɪᴛ & ʟᴏꜱꜱ 10</a>
+            
+            <!-- BRAHMASTRA -->
+            <a href="#" target="_blank" class="subject-card" data-name="brahmastra calculation">ʙʀᴀʜᴍᴀꜱᴛʀᴀ (ᴄᴀʟᴄᴜʟᴀᴛɪᴏɴ ᴠɪᴅᴇᴏꜱ)</a>
+            
+            <!-- DIGITAL SUM -->
+            <a href="#" target="_blank" class="subject-card" data-name="digital sum">Digital Sum 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="digital sum">Digital Sum 02</a>
+            
+            <!-- CALCULATION CLASS -->
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="calculation class">Calculation Class 06</a>
+            
+            <!-- DISCOUNT -->
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="discount">ᴅɪꜱᴄᴏᴜɴᴛ (बट्टा) 06</a>
+            
+            <!-- SIMPLE INTEREST -->
+            <a href="#" target="_blank" class="subject-card" data-name="simple interest">Sɪᴍᴘʟᴇ ɪɴᴛᴇʀᴇꜱᴛ (साधारण ब्याज) 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="simple interest">Sɪᴍᴘʟᴇ ɪɴᴛᴇʀᴇꜱᴛ (साधारण ब्याज) 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="simple interest">Sɪᴍᴘʟᴇ ɪɴᴛᴇʀᴇꜱᴛ (साधारण ब्याज) 03</a>
+            
+            <!-- COMPOUND INTEREST -->
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 06</a>
+            <a href="#" target="_blank" class="subject-card" data-name="compound interest">ᴄᴏᴍᴘᴏᴜɴᴅ ɪɴᴛᴇʀᴇꜱᴛ (चक्रवृद्धि ब्याज) 07</a>
+            
+            <!-- TIME & WORK NEW -->
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 01</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 02</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 03</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 04</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 05</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 06</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 07</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 08</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 09</a>
+            <a href="#" target="_blank" class="subject-card" data-name="time work new">ᴛɪᴍᴇ & ᴡᴏʀᴋ ɴᴇᴡ 10</a>
+            
+            <!-- PIPE & CISTERN NEW -->
+            <a href="#" target="_blank" class="subject-card" data-name="pipe cistern">ᴘɪᴘᴇ & ᴄɪꜱᴛᴇʀɴ ɴᴇᴡ</a>
+            
+            <!-- OTHER TOPICS -->
+            <a href="#" target="_blank" class="subject-card" data-name="number system">ɴᴜᴍʙᴇʀ ꜱʏꜱᴛᴇᴍ (संख्या पद्धति)</a>
+            <a href="#" target="_blank" class="subject-card" data-name="surds indices">ꜱᴜʀᴅꜱ & ɪɴᴅɪᴄᴇꜱ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="hcf lcm">ʜᴄꜰ & ʟᴄᴍ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="blood relation">ʙʟᴏᴏᴅ ʀᴇʟᴀᴛɪᴏɴ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="number series">ɴᴜᴍʙᴇʀ ꜱᴇʀɪᴇꜱ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="classification">ᴄʟᴀꜱꜱɪꜰɪᴄᴀᴛɪᴏɴ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="letter series">ʟᴇᴛᴛᴇʀ ꜱᴇʀɪᴇꜱ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="data sufficiency">ᴅᴀᴛᴀ ꜱᴜꜰꜰɪᴄɪᴇɴᴄʏ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="missing number">ᴍɪꜱꜱɪɴɢ ɴᴜᴍʙᴇʀ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="arrangement of words">ᴀʀʀᴀɴɢᴇᴍᴇɴᴛ ᴏꜰ ᴡᴏʀᴅꜱ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statement assumption">ꜱᴛᴀᴛᴇᴍᴇɴᴛ ᴀꜱꜱᴜᴍᴘᴛɪᴏɴ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="puzzle">ᴘᴜᴢᴢʟᴇ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="alphabet test">ᴀʟᴘʜᴀʙᴇᴛ ᴛᴇꜱᴛ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="alphanumeric symbol series">ᴀʟᴘʜᴀɴᴜᴍᴇʀɪᴄ ꜱʏᴍʙᴏʟ ꜱᴇʀɪᴇꜱ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="direction sense">ᴅɪʀᴇᴄᴛɪᴏɴ ꜱᴇɴꜱᴇ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="ranking arrangement">ʀᴀɴᴋɪɴɢ ᴀʀʀᴀɴɢᴍᴇɴᴛ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="seating arrangement">ꜱᴇᴀᴛɪɴɢ ᴀʀʀᴀɴɢᴇᴍᴇɴᴛ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="analogy">ᴀɴᴀʟᴏɢʏ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="similarity">ꜱɪᴍɪʟᴀʀɪᴛʏ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="coding decoding">ᴄᴏᴅɪɴɢ - ᴅᴇᴄᴏᴅɪɴɢ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="statement argument">ꜱᴛᴀᴛᴇᴍᴇɴᴛ-ᴀʀɢᴜᴍᴇɴᴛ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="coded inequality">ᴄᴏᴅᴇᴅ ɪɴᴇQᴜᴀʟɪᴛʏ</a>
+            <a href="#" target="_blank" class="subject-card" data-name="input output">ɪɴᴘᴜᴛ - ᴏᴜᴛᴘᴜᴛ</a>
+        </div>
+    </div>
+
+    <script>
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+        }
+
+        // Show modal on page load
+        window.addEventListener('load', function() {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        });
+
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const subjectCards = document.querySelectorAll('.subject-card');
+            const noResults = document.getElementById('noResults');
+            const subjectsContainer = document.getElementById('subjectsContainer');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+                
+                subjectCards.forEach(card => {
+                    const cardText = card.textContent.toLowerCase();
+                    const dataName = card.getAttribute('data-name').toLowerCase();
+                    
+                    if (cardText.includes(searchTerm) || dataName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide no results message
+                if (visibleCount === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            });
+            
+            // Clear search on escape key
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.value = '';
+                    this.dispatchEvent(new Event('input'));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
